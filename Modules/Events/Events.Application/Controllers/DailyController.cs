@@ -38,7 +38,7 @@ namespace Events.Application.Controllers
         public async Task<IActionResult> ListData([FromQuery] DailyFilter filter)
         {
             var currentUserId = CurrentUser?.UserId;
-            var events = _dailyRepository.GetAll().Where(x=>x.Date == DateTime.Now.Date && x.UserId == currentUserId);
+            var events = _dailyRepository.GetAll().Where(x=>x.Date == DateTime.Today && x.UserId == currentUserId);
             return Json(filter.Filter(events, out var count), count);
         }
 
@@ -97,18 +97,6 @@ namespace Events.Application.Controllers
             ArgumentNullException.ThrowIfNull(entity);
 
             entity.Repeat = true;
-            await _dailyRepository.Update(entity);
-
-            return Ok();
-        }
-
-        [HttpPut("{id}/Repeat/TurnOff")]
-        public async Task<IActionResult> TurnOffRepeat(Guid id)
-        {
-            var entity = await _dailyRepository.Get(id);
-            ArgumentNullException.ThrowIfNull(entity);
-
-            entity.Repeat = false;
             await _dailyRepository.Update(entity);
 
             return Ok();

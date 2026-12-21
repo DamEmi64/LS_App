@@ -11,6 +11,8 @@ export * from './communication-registry';
 export * from './communication-registry-response-list';
 export * from './create-directory-dto';
 export * from './create-event-invoice-dto';
+export * from './daily-task-dto';
+export * from './daily-task-dto-response-list';
 export * from './directory-dto';
 export * from './discord-cmd';
 export * from './email';

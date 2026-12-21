@@ -237,6 +237,12 @@
     }
   },
   "rpg": {
+    "playerPage": {
+      "loginRequired": "Melde dich an, um Spielerdaten zu laden und zu speichern.",
+      "permissionRequired": "Zum Laden der Spielerdaten ist die RPG-Berechtigung erforderlich.",
+      "loadFailed": "Spielerdaten konnten nicht geladen werden.",
+      "saveFailed": "Spielerdaten konnten nicht gespeichert werden."
+    },
     "meeting": {
       "startTitle": "RPG-Sitzung starten",
       "withoutRecording": "Ohne Aufnahme starten",
@@ -370,7 +376,30 @@
     "invoices": "Rechnungen",
     "myInvoices": "Meine Rechnungen",
     "invoicesToPay": "Zu zahlende Rechnungen",
-    "eventCosts": "Eventkosten"
+    "eventCosts": "Eventkosten",
+    "todoList": "Aufgabenliste"
+  },
+  "todoList": {
+    "title": "Aufgabenliste",
+    "addTask": "Aufgabe hinzufuegen",
+    "editTask": "Aufgabe bearbeiten",
+    "task": "Aufgabe",
+    "repeat": "Wiederholen",
+    "done": "Erledigt",
+    "notDone": "Nicht erledigt",
+    "enabled": "Aktiviert",
+    "disabled": "Deaktiviert",
+    "enableRepeat": "Wiederholung aktivieren",
+    "disableRepeat": "Wiederholung deaktivieren",
+    "markDone": "Als erledigt markieren",
+    "markNotDone": "Als nicht erledigt markieren",
+    "taskRequired": "Bitte einen Aufgabentitel eingeben.",
+    "saveFailed": "Aufgabe konnte nicht gespeichert werden.",
+    "deleteFailed": "Aufgabe konnte nicht geloescht werden.",
+    "loadFailed": "Aufgaben konnten nicht geladen werden.",
+    "updateFailed": "Aufgabe konnte nicht aktualisiert werden.",
+    "reminderTitle": "Aufgabenerinnerung",
+    "reminderBody": "Sieh dir deine Aufgabenliste an."
   },
   "eventCosts": {
     "title": "Eventkosten",
@@ -474,6 +503,10 @@
   "settings": {
     "title": "Einstellungen",
     "general": "Allgemein",
+    "others": "Weitere",
+    "todoReminder": "Aufgabenerinnerung",
+    "todoReminderDescription": "Lege fest, wann du taeglich an deine Aufgabenliste erinnert werden moechtest.",
+    "reminderTime": "Erinnerungszeit",
     "system": "System",
     "server": "Server",
     "notifications": "Benachrichtigungen",

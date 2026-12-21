@@ -27,7 +27,8 @@
       "submenu": [
         { "label": "allEvents", "href": "/events", "submenu": [], "permissions": ["events"] },
         { "label": "myEvents", "href": "/events/me", "submenu": [], "permissions": ["events"] },
-        { "label": "eventCosts", "href": "/events/costs", "submenu": [], "permissions": ["events"] }
+        { "label": "eventCosts", "href": "/events/costs", "submenu": [], "permissions": ["events"] },
+        { "label": "todoList", "href": "/todo", "submenu": [], "permissions": ["events"] }
       ],
       "permissions": ["events"]
     },

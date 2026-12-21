@@ -2,6 +2,7 @@
 using Events.Domain.Repositories;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Text;
 
 namespace Events.Infrastructure.Workers
@@ -17,6 +18,7 @@ namespace Events.Infrastructure.Workers
 
         public string Cron => "0 0 * * *";
 
+        [DisplayName("[WORKER] Daily todo setter")]
         public void Execute()
         {
             var dailyTasks = _dailyRepository.GetToRepeat();
@@ -24,8 +26,9 @@ namespace Events.Infrastructure.Workers
             foreach (var task in dailyTasks)
             {
                 task.Date = DateTime.Today;
+                task.Done = false;
                 _dailyRepository.Update(task);
-            })
+            }
         }
     }
 }
