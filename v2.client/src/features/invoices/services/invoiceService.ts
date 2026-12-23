@@ -93,7 +93,7 @@ export async function downloadInvoiceDocument(id: string, title: string) {
 
 export function getInvoiceHtml(id: string) {
     return call<string, { id: string }>(
-        api => request => api.invoiceApi.getByIdHtml(request, { responseType: 'text' }),
+        api => request => api.invoiceApi.getByIdHtml(request),
         { id },
         data => String(data),
     );

@@ -17,6 +17,13 @@ export interface EventBody {
   circularPeriod: CircularEnum
 }
 
+export interface TodoTask {
+  id: string;
+  title: string;
+  repeat: boolean
+  done: boolean;
+}
+
 export enum CircularEnum {
   None = 0,
   Daily = 1,

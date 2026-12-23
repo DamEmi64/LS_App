@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.SignalR;
+using RPG.Domain.Entities;
 
 namespace RPG.Infrastructure.Hubs
 {
@@ -18,6 +19,11 @@ namespace RPG.Infrastructure.Hubs
         public async Task ChangeVideo(Guid chapterId, object title)
         {
             await Clients.Group(ChapterGroup(chapterId)).SendAsync("VideoChanged", title);
+        }
+
+        public async Task ChangeBattleMode(Guid chapterId, bool show)
+        {
+            await Clients.Group(ChapterGroup(chapterId)).SendAsync("BattleMode", show);
         }
 
         public async Task UpdateBattleState(Guid chapterId, List<object> npcs)

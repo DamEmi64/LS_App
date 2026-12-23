@@ -18,6 +18,7 @@ export * from './api/auth-api';
 export * from './api/automations-api';
 export * from './api/chapters-api';
 export * from './api/communication-history-api';
+export * from './api/daily-api';
 export * from './api/directories-api';
 export * from './api/discord-api';
 export * from './api/discord-interactions-api';

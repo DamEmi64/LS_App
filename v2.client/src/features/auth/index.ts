@@ -1,4 +1,5 @@
 import { AuthContextType } from "./context/authProvider";
+export { AuthProvider, useAuth } from "./context/authProvider";
 
 export interface UserData {
     id: number;

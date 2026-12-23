@@ -2,28 +2,27 @@ import ArrowDownwardIcon from '@mui/icons-material/ArrowDownward';
 import { useTranslation } from "react-i18next";
 import { useEffect, useState } from "react";
 import { call } from "@/shared";
-import { SessionTable } from "./SessionTable";
-import { Chapter, Hero, HeroDto, Story } from "@/features/rpg";
+import { Chapter, Hero, HeroDto } from "@/features/rpg";
 import PlayerWindow from "@/features/rpg/components/PlayerWindow";
-import { useParams, useSearchParams } from "react-router-dom";
-import { Accordion, AccordionDetails, AccordionSummary, Button, Grid, Typography } from "@mui/material";
-import { useModal } from "@/shared/context/modal";
-import Dice from 'react-dice-roll';
+import { useSearchParams } from "react-router-dom";
+import { Accordion, AccordionDetails, AccordionSummary, Alert, Grid, Typography } from "@mui/material";
 import { ChapterSummary } from "@/features/rpg/components/chapterSummary";
 import DiceBox from "@/features/rpg/components/dice/dice";
-import { onChangeParams } from '@/shared';
 import HeroForm from '../components/heroForm';
+import { useAuth } from "@/features/auth";
+import { notify } from "@/shared/components/NotificationListener";
 
 const PlayerPage = () => {
     const [hero, setHero] = useState<Hero>();
     const [chapter, setChapter] = useState<Chapter>();
 
     const { t } = useTranslation();
+    const auth = useAuth();
     const [searchParams] = useSearchParams();
 
     const heroId = searchParams.get('heroId');
     const chapterId = searchParams.get('chapterId');
-    const modal = useModal();
+    const canAccessPlayerData = Boolean(auth.user && auth.checkPermission(["rpg"]));
 
     const toDto = (data: Hero): HeroDto => ({
         ...data,
@@ -31,42 +30,71 @@ const PlayerPage = () => {
         skills: data.skills || []
     } as unknown as HeroDto);
 
-    const saveHero = (data: HeroDto) => {
-        call(api => api.heroesApi.updateById, { id: data.id, body: data });
-    };
-
-    const updateData = async () => {
-        if (heroId) {
-            call<Hero>(api => api.heroesApi.getById, { id: heroId })
-                .then(setHero);
-        }
-
-        if (chapterId) {
-            call<Chapter>(api => api.chaptersApi.getById, { id: chapterId })
-                .then(setChapter);
+    const saveHero = async (data: HeroDto) => {
+        if (!canAccessPlayerData || !data.id) return;
+        try {
+            await call(api => api.heroesApi.updateByIdPlayerData, {
+                id: data.id,
+                playerDataDto: {
+                    playerData: data.playerData ?? "",
+                    skills: (data.skills ?? []).map((skill, index) => ({
+                        id: typeof skill.id === "number" ? skill.id : index + 1,
+                        skillId: typeof skill.skillId === "string" ? skill.skillId : null,
+                        title: skill.title ?? "",
+                        value: Number(skill.value ?? 0),
+                    })),
+                },
+            });
+        } catch {
+            notify("error", t("rpg.playerPage.saveFailed"));
         }
     };
 
     const HeroToDto = (data?: Hero) => {
         if (!data) return {} as HeroDto;
 
-        const heroDto = data as unknown as HeroDto;
-        let i = 1;
-
-        heroDto.skills.forEach(x => {
-            x.skillId = x.id;
-            x.id = i++;
-        });
-
-        return heroDto;
+        return {
+            ...(data as unknown as HeroDto),
+            playerData: data.playerData || "",
+            skills: (data.skills || []).map((skill, index) => ({
+                ...skill,
+                skillId: typeof skill.id === "string" ? skill.id : skill.skillId,
+                id: index + 1,
+            })),
+        };
     };
 
     useEffect(() => {
-        updateData();
-    }, []);
+        let active = true;
+        if (!canAccessPlayerData) {
+            setHero(undefined);
+            setChapter(undefined);
+            return () => { active = false; };
+        }
+
+        const load = async () => {
+            try {
+                const [loadedHero, loadedChapter] = await Promise.all([
+                    heroId ? call<Hero>(api => api.heroesApi.getById, { id: heroId }) : Promise.resolve(undefined),
+                    chapterId ? call<Chapter>(api => api.chaptersApi.getById, { id: chapterId }) : Promise.resolve(undefined),
+                ]);
+                if (active) {
+                    setHero(loadedHero);
+                    setChapter(loadedChapter);
+                }
+            } catch {
+                if (active) notify("error", t("rpg.playerPage.loadFailed"));
+            }
+        };
+
+        void load();
+        return () => { active = false; };
+    }, [heroId, chapterId, canAccessPlayerData, t]);
 
     return (
         <Grid container spacing={2} padding={2}>
+            {!auth.user && <Grid size={{ xs: 12 }}><Alert severity="info">{t("rpg.playerPage.loginRequired")}</Alert></Grid>}
+            {auth.user && !canAccessPlayerData && <Grid size={{ xs: 12 }}><Alert severity="warning">{t("rpg.playerPage.permissionRequired")}</Alert></Grid>}
             
             {/* Chapter */}
             {chapter && (
@@ -100,7 +128,7 @@ const PlayerPage = () => {
             <Grid size={{xs:12}}>
                 <PlayerWindow 
                     hero={HeroToDto(hero)} 
-                    toSave={saveHero} 
+                    toSave={canAccessPlayerData ? saveHero : undefined}
                 />
             </Grid>
 
