@@ -1,68 +1,56 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
-import Layout from "@/layout/layout";
+import { isNativeApp } from "@/shared/platform";
 
-import Index from "@/features/system/pages/Index";
+import { HomePage as Index, ProcessesPage as Processes, NotFoundPage as NotFound, AppUpdateSettings } from "@/features/system";
 import IndexImg from "@/assets/index.jpg";
 
-import Files from "@/features/files/pages/Files";
+import { FilesPage as Files } from "@/features/files";
 import FilesImg from "@/assets/files.png";
 
-import Processes from "@/features/system/pages/Processes";
 import ProcessesImg from "@/assets/processes.png";
 
-import Templates from "@/features/mail/pages/templates";
+import { TemplatesPage as Templates, EmailsPage as Emails, CommunicationRegistryPage as CommunicationRegistry } from "@/features/mail";
 import TemplateImg from "@/assets/template.jpg";
 
-import Emails from "@/features/mail/pages/emails";
 import EmailImg from "@/assets/emails.png";
 
-import CommunicationHistory from "@/features/mail/pages/CommunicationRegistry";
-import CommunicationHistoryImg from "@/assets/emails.png";
-
-import EventsPage from "@/features/events/pages/allPage";
-import MyEventsPage from "@/features/events/pages/myPage";
+import { EventsPage, MyEventsPage, EventReminderScheduler, TodoListPage, TodoReminderScheduler } from "@/features/events";
 import EventsImg from "@/assets/events.png";
 
-import RPG from "@/features/rpg/pages/Page";
+import { RPGPage as RPG, PlayerPage, PlayerViewPage } from "@/features/rpg";
 import RPGImg from "@/assets/rpg.png";
-import PlayerPage from "@/features/rpg/pages/PlayerPage";
 
-import Automations from "@/features/automation/pages/List";
-import SystemAutomations from "@/features/automation/pages/SystemList";
+import { AutomationsPage as Automations, SystemAutomationsPage as SystemAutomations } from "@/features/automation";
 import AutomationsImg from "@/assets/settings.png";
 
-import DiscordPage from "@/features/discord/pages/DiscordPage";
+import { DiscordPage } from "@/features/discord";
 import DiscordImg from "@/assets/settings.png";
 
-import FilesV2Page from "@/features/filesV2/pages/files";
-import InvoicesPage from "@/features/invoices/pages/InvoicesPage";
-import EventCostsPage from "@/features/invoices/pages/EventCostsPage";
+import { FilesV2Page } from "@/features/filesV2";
+import { InvoicesPage, EventCostsPage, UnpaidInvoiceLoginListener } from "@/features/invoices";
 import InvoicesImg from "@/assets/invoices.png";
 
-import NotFound from "@/features/system/pages/NotFound";
 
 import SlideRoutes from 'react-slide-routes';
 import "@/shared/localization/i18n"; // Ensure i18n is initialized
-import { AuthProvider } from "@/features/auth/context/authProvider";
+import { AuthProvider } from "@/features/auth";
 import { ModalProvider } from "@/shared/context/modal";
 import { ErrorHandlerProvider } from "@/shared/context/errorHandler";
 import { LocalizationProvider } from '@mui/x-date-pickers';
 import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
 import { NotificationListener } from "@/shared/components/NotificationListener";
-import PlayerViewPage from "@/features/rpg/pages/PlayerViewPage";
 import { getConfiguration } from '@/app/configurationData';
 import { ConfigurationProvider } from "@/shared/context/configuration";
-import CommunicationRegistry from "@/features/mail/pages/CommunicationRegistry";
 import { AppThemeProvider } from "@/shared/context/theme";
 import { AndroidBackButtonHandler } from '@/shared/components/AndroidBackButtonHandler';
-import AppUpdateSettings from '@/features/system/components/settings/MobileAppSettings';
 import { EventProvider } from '@/shared/context/EventContext'
-import UnpaidInvoiceLoginListener from '@/features/invoices/components/UnpaidInvoiceLoginListener';
-import EventReminderScheduler from '@/features/events/components/EventReminderScheduler';
 import TaskExecuter from '@/shared/components/taskExecuter';
+import { AppLayout } from "@/layout/components/AppLayout";
+import { WebLayout } from "@/layout/components/WebLayout";
 
 const queryClient = new QueryClient();
+const Layout = isNativeApp ? AppLayout : WebLayout;
 
 const App = () => {
     const menu = getConfiguration().menu;
@@ -88,8 +76,9 @@ const App = () => {
                                                 <Route path="/events" element={<Layout content={EventsPage} image={EventsImg} title={'menu.events'} permissions={['events']} menu={menu} />} />
                                                 <Route path="/events/me" element={<Layout content={MyEventsPage} image={EventsImg} title={'menu.myEvents'} permissions={['events']} menu={menu} />} />
                                                 <Route path="/events/costs" element={<Layout content={EventCostsPage} image={EventsImg} title={'menu.eventCosts'} permissions={['events']} menu={menu} />} />
+                                                <Route path="/todo" element={<Layout content={TodoListPage} image={EventsImg} title={'menu.todoList'} permissions={['events']} menu={menu} />} />
                                                 <Route path="/templates" element={<Layout content={Templates} image={TemplateImg} title={'menu.templates'} permissions={['communication']} menu={menu} />} />
-                                                <Route path="/rpg/playerData" element={<Layout content={PlayerPage} image={RPGImg} title={'menu.rpg_sessions'} permissions={['rpg']} menu={menu} />} />
+                                                <Route path="/rpg/playerData" element={<Layout content={PlayerPage} image={RPGImg} title={'menu.rpg_sessions'} menu={menu} allowAnonymous />} />
                                                 <Route path="/rpg/playerView" element={<Layout content={PlayerViewPage} image={RPGImg} title={'menu.rpg_sessions'} menu={menu} allowAnonymous />} />
                                                 <Route path="/rpg" element={<Layout content={o => <RPG draft={false} />} image={RPGImg} title={'menu.rpg_sessions'} permissions={['rpg']} menu={menu} />} />
                                                 <Route path="/rpg/drafts" element={<Layout content={o => <RPG draft={true} />} image={RPGImg} title={'menu.rpg_sessions'} permissions={['rpg']} menu={menu} />} />
@@ -107,6 +96,7 @@ const App = () => {
                                         <TaskExecuter />
                                         <UnpaidInvoiceLoginListener />
                                         <EventReminderScheduler />
+                                        <TodoReminderScheduler />
                                     </QueryClientProvider>
                                 </ModalProvider>
                             </AuthProvider>

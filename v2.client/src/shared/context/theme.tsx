@@ -1,5 +1,6 @@
 import { createContext, ReactNode, useContext, useMemo, useState } from 'react';
 import { createTheme, ThemeProvider } from '@mui/material/styles';
+import GlobalStyles from '@mui/material/GlobalStyles';
 import { appThemes, AppThemeName, defaultThemeName, getAppTheme, withThemeHelpers } from '@/app/themes';
 import { useAppStorage } from '@/shared/storage/useAppStorage';
 
@@ -30,6 +31,10 @@ export function AppThemeProvider({ children }: { children: ReactNode }) {
     return (
         <AppThemeContext.Provider value={{ themeName, setThemeName }}>
             <ThemeProvider theme={theme}>
+                <GlobalStyles styles={currentTheme => ({
+                    body: { color: currentTheme.palette.text.primary },
+                    '.cke, .cke_dialog, .cke_panel': { color: 'initial' },
+                })} />
                 {children}
             </ThemeProvider>
         </AppThemeContext.Provider>

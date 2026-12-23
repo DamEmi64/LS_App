@@ -23,7 +23,8 @@ namespace Events.Infrastructure
 
         public static IServiceCollection AddRepositories(this IServiceCollection services)
         {
-            return services.AddScoped<IEventRepository, EventRepository>();
+            return services.AddScoped<IEventRepository, EventRepository>()
+                .AddScoped<IDailyRepository,DailyRepository>();
         }
     }
 }

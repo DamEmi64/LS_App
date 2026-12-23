@@ -237,6 +237,12 @@
     }
   },
   "rpg": {
+    "playerPage": {
+      "loginRequired": "Sign in to load and save player data.",
+      "permissionRequired": "You need RPG permission to load player data.",
+      "loadFailed": "Could not load player data.",
+      "saveFailed": "Could not save player data."
+    },
     "meeting": {
       "startTitle": "Start RPG meeting",
       "withoutRecording": "Start without recording",
@@ -370,7 +376,8 @@
     "invoices": "Invoices",
     "myInvoices": "My invoices",
     "invoicesToPay": "Invoices to pay",
-    "eventCosts": "Event costs"
+    "eventCosts": "Event costs",
+    "todoList": "Todo list"
   },
   "invoices": {
     "myInvoices": "My invoices",
@@ -452,6 +459,10 @@
   "settings": {
     "title": "Settings",
     "general": "General",
+    "others": "Others",
+    "todoReminder": "Todo reminder",
+    "todoReminderDescription": "Choose when you want a daily reminder to review your todo list.",
+    "reminderTime": "Reminder time",
     "system": "System",
     "server": "Server",
     "notifications": "Notifications",
@@ -630,6 +641,28 @@
     "present": "Attendance"
   },
   "auth_forgot_password_sent_failed": "Failed to send the password reset code",
+  "todoList": {
+    "title": "Todo list",
+    "addTask": "Add task",
+    "editTask": "Edit task",
+    "task": "Task",
+    "repeat": "Repeat",
+    "done": "Done",
+    "notDone": "Not done",
+    "enabled": "Enabled",
+    "disabled": "Disabled",
+    "enableRepeat": "Enable repeat",
+    "disableRepeat": "Disable repeat",
+    "markDone": "Mark as done",
+    "markNotDone": "Mark as not done",
+    "taskRequired": "Enter a task title.",
+    "saveFailed": "Could not save the task.",
+    "deleteFailed": "Could not delete the task.",
+    "loadFailed": "Could not load tasks.",
+    "updateFailed": "Could not update the task.",
+    "reminderTitle": "Todo reminder",
+    "reminderBody": "Take a moment to review your todo list."
+  },
   "eventCosts": {
     "title": "Event costs",
     "description": "Invoices and participant costs for events.",

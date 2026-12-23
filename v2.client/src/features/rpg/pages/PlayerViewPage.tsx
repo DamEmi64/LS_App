@@ -10,6 +10,7 @@ const PlayerViewPage = () => {
     const [players, setPlayers] = useState<any[]>([]);
     const [background, setBackground] = useState<string>('');
     const [url, setUrl] = useState<string>("");
+    const [showBattle, setShowBattle] = useState(false);
 
     const chapterId = new URLSearchParams(window.location.search).get('chapterId') || '';
     const { on } = useSignalR("rpg", undefined, chapterId ? { chapterId } : undefined);
@@ -27,16 +28,19 @@ const PlayerViewPage = () => {
         on("BackgroundChanged", (bg: string) => {
             setBackground(bg);
         });
+        on("BattleMode", (show: boolean) => {
+            setShowBattle(show);
+        });
     }, [on]);
 
     return (
         <Box>
-            <BattlePage players={players} background={background} readonly />
+            {showBattle && <BattlePage players={players} background={background} readonly />}
              <Typography variant="h6">{videoTitle && `Playing: ${videoTitle}`}</Typography>
                         {url && (
                             <ReactPlayer
                                 width="100%"
-                                height={"0%"}
+                                height={showBattle ? "28vh" : "82vh"}
                                 src={url}
                                 controls
                                 loop={true}

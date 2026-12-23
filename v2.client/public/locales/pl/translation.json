@@ -177,23 +177,23 @@
           "dataUserData": "UserData to opcjonalny rekord użytkownika; podczas generowania wiadomości może być pusty.",
           "dataSeq": "SEQ to licznik sekwencji używany przez funkcję increment().",
           "dataFields": "Rekord użytkownika udostępnia pola Id, UserId, Login, Email, Phone, Role i Permissions. Dostęp do pola uzyskasz przez kropkę, np. Sender.Email lub Receiver.Login.",
-          "parserHelp": "U\u017cywaj notacji kropkowej do odczytu w\u0142a\u015bciwo\u015bci obiektu, a znacznik\u00f3w Liquid do formatowania lub powtarzania tre\u015bci. Na przyk\u0142ad:",
-          "seqNote": "U\u017cyj zmiennej SEQ, aby wy\u015bwietli\u0107 bie\u017c\u0105c\u0105 warto\u015b\u0107 licznika. Funkcja increment zwi\u0119ksza ten licznik.",
-          "propertiesTitle": "W\u0142a\u015bciwo\u015bci u\u017cytkownika i odbiorcy",
-          "propertiesIntro": "UserData, Sender i Receiver udost\u0119pniaj\u0105 te same pola u\u017cytkownika. Ka\u017cdy element Receivers r\u00f3wnie\u017c je udost\u0119pnia:",
+          "parserHelp": "Używaj notacji kropkowej do odczytu właściwości obiektu, a znaczników Liquid do formatowania lub powtarzania treści. Na przykład:",
+          "seqNote": "Użyj zmiennej SEQ, aby wyświetlić bieżącą wartość licznika. Funkcja increment zwiększa ten licznik.",
+          "propertiesTitle": "Właściwości użytkownika i odbiorcy",
+          "propertiesIntro": "UserData, Sender i Receiver udostępniają te same pola użytkownika. Każdy element Receivers również je udostępnia:",
           "propertyId": "Id: numeryczny identyfikator rekordu.",
-          "propertyUserId": "UserId: identyfikator u\u017cytkownika w systemie to\u017csamo\u015bci.",
-          "propertyLogin": "Login: login u\u017cytkownika; zamiana ca\u0142ego obiektu na tekst r\u00f3wnie\u017c zwraca login.",
+          "propertyUserId": "UserId: identyfikator użytkownika w systemie tożsamości.",
+          "propertyLogin": "Login: login użytkownika; zamiana całego obiektu na tekst również zwraca login.",
           "propertyEmailPhone": "Email i Phone: dane kontaktowe.",
           "propertyRole": "Role: nazwa roli.",
-          "propertyPermissions": "Permissions: tablica tekst\u00f3w z uprawnieniami; mo\u017cna j\u0105 iterowa\u0107 znacznikiem for.",
-          "functionDetailsTitle": "Dzia\u0142anie funkcji i argumenty",
-          "randomNumberDetail": "Zwraca losow\u0105 liczb\u0119 ca\u0142kowit\u0105 z podanego zakresu. G\u00f3rna granica nie jest w\u0142\u0105czona. Je\u015bli kt\u00f3rakolwiek granica wynosi zero, zwraca nieograniczon\u0105 nieujemn\u0105 liczb\u0119 ca\u0142kowit\u0105.",
-          "randomDetail": "Zwraca tekstow\u0105 warto\u015b\u0107 wybran\u0105 losowo spo\u015br\u00f3d argument\u00f3w.",
-          "randomNamed": "Nazwany argument, kt\u00f3rego nazwa dok\u0142adnie odpowiada loginowi bie\u017c\u0105cego odbiorcy, mo\u017ce zawiera\u0107 jego warto\u015bci rozdzielone \u015brednikami, np. A;B;C.",
-          "randomUniqueDetail": "Wybiera warto\u015b\u0107 wed\u0142ug tych samych zasad co random i stara si\u0119 unika\u0107 warto\u015bci zwr\u00f3conych wcze\u015bniej przez t\u0119 instancj\u0119 funkcji.",
-          "incrementDetail": "Zwi\u0119ksza SEQ o jeden i zwraca now\u0105 warto\u015b\u0107 jako tekst. U\u017cyj tej funkcji, gdy ka\u017cdy wygenerowany element ma otrzyma\u0107 kolejny numer.",
-          "callNote": "Wywo\u0142uj funkcje w nawiasach klamrowych, podaj\u0105c nazw\u0119 funkcji i jej argumenty w nawiasach okr\u0105g\u0142ych.",
+          "propertyPermissions": "Permissions: tablica tekstów z uprawnieniami; można ją iterować znacznikiem for.",
+          "functionDetailsTitle": "Działanie funkcji i argumenty",
+          "randomNumberDetail": "Zwraca losową liczbę całkowitą z podanego zakresu. Górna granica nie jest włączona. Jeśli którakolwiek granica wynosi zero, zwraca nieograniczoną nieujemną liczbę całkowitą.",
+          "randomDetail": "Zwraca tekstową wartość wybraną losowo spośród argumentów.",
+          "randomNamed": "Nazwany argument, którego nazwa dokładnie odpowiada loginowi bieżącego odbiorcy, może zawierać jego wartości rozdzielone średnikami, np. A;B;C.",
+          "randomUniqueDetail": "Wybiera wartość według tych samych zasad co random i stara się unikać wartości zwróconych wcześniej przez tę instancję funkcji.",
+          "incrementDetail": "Zwiększa SEQ o jeden i zwraca nową wartość jako tekst. Użyj tej funkcji, gdy każdy wygenerowany element ma otrzymać kolejny numer.",
+          "callNote": "Wywołuj funkcje w nawiasach klamrowych, podając nazwę funkcji i jej argumenty w nawiasach okrągłych.",
           "variablesHelp": "Zmienne udostępniają informacje o wiadomości, nadawcy, odbiorcy lub kontekście generowania. Wstaw je w miejscu, w którym ma pojawić się ich wartość.",
           "functionsHelp": "Funkcje obliczają lub wybierają wartość podczas generowania wiadomości. Używaj podanego wywołania; argumenty i ich kolejność mają znaczenie.",
           "workflowTitle": "Jak przygotować szablon",
@@ -236,15 +236,21 @@
     }
   },
   "rpg": {
+    "playerPage": {
+      "loginRequired": "Zaloguj się, aby wczytać i zapisać dane gracza.",
+      "permissionRequired": "Potrzebujesz uprawnień RPG, aby wczytać dane gracza.",
+      "loadFailed": "Nie udało się wczytać danych gracza.",
+      "saveFailed": "Nie udało się zapisać danych gracza."
+    },
     "meeting": {
       "startTitle": "Rozpocznij spotkanie RPG",
       "withoutRecording": "Rozpocznij bez nagrywania",
       "withRecording": "Nagrywaj na tym urządzeniu",
       "generatingSummary": "Generowanie podsumowania…",
-      "transcript": "Transkrypcja (zapisana tylko na tym urz\u0105dzeniu)",
+      "transcript": "Transkrypcja (zapisana tylko na tym urządzeniu)",
       "downloadingModel": "Pobieranie modelu mowy offline",
-      "transcribingRecording": "Transkrypcja na tym urz\u0105dzeniu",
-      "modelDownloadInfo": "Przy pierwszym u\u017cyciu pobierze si\u0119 oko\u0142o 104 MB plik\u00f3w modelu mowy. Nagranie pozostaje na tym urz\u0105dzeniu.",
+      "transcribingRecording": "Transkrypcja na tym urządzeniu",
+      "modelDownloadInfo": "Przy pierwszym użyciu pobierze się około 104 MB plików modelu mowy. Nagranie pozostaje na tym urządzeniu.",
       "recordingNow": "Nagrywanie na tym urządzeniu",
       "stopRecording": "Zatrzymaj nagrywanie",
       "recordingSaved": "Nagranie zapisano na tym urządzeniu",
@@ -368,7 +374,8 @@
     "invoices": "Faktury",
     "myInvoices": "Moje faktury",
     "invoicesToPay": "Faktury do zapłaty",
-    "eventCosts": "Koszty wydarzenia"
+    "eventCosts": "Koszty wydarzenia",
+    "todoList": "Lista zadań"
   },
   "invoices": {
     "myInvoices": "Moje faktury",
@@ -447,6 +454,10 @@
   "settings": {
     "title": "Ustawienia",
     "general": "Ogólne",
+    "others": "Inne",
+    "todoReminder": "Przypomnienie o zadaniach",
+    "todoReminderDescription": "Wybierz godzinę codziennego przypomnienia o liście zadań.",
+    "reminderTime": "Godzina przypomnienia",
     "system": "System",
     "server": "Serwer",
     "notifications": "Powiadomienia",
@@ -621,6 +632,28 @@
     "present": "Obecność"
   },
   "auth_forgot_password_sent_failed": "Wysłanie kodu do resetu hasła nie powiodło się",
+  "todoList": {
+    "title": "Lista zadań",
+    "addTask": "Dodaj zadanie",
+    "editTask": "Edytuj zadanie",
+    "task": "Zadanie",
+    "repeat": "Powtarzaj",
+    "done": "Zrobione",
+    "notDone": "Niezrobione",
+    "enabled": "Włączone",
+    "disabled": "Wyłączone",
+    "enableRepeat": "Włącz powtarzanie",
+    "disableRepeat": "Wyłącz powtarzanie",
+    "markDone": "Oznacz jako zrobione",
+    "markNotDone": "Oznacz jako niezrobione",
+    "taskRequired": "Wpisz nazwę zadania.",
+    "saveFailed": "Nie udało się zapisać zadania.",
+    "deleteFailed": "Nie udało się usunąć zadania.",
+    "loadFailed": "Nie udało się wczytać zadań.",
+    "updateFailed": "Nie udało się zaktualizować zadania.",
+    "reminderTitle": "Przypomnienie o zadaniach",
+    "reminderBody": "Sprawdź swoją listę zadań."
+  },
   "eventCosts": {
     "title": "Koszty wydarzenia",
     "description": "Faktury i koszty uczestnik?w wydarze?.",
@@ -644,7 +677,7 @@
     "loading": "Wczytywanie wydarzeń..."
   },
   "invoice": {
-    "paid": "op\u0142acono",
-    "unpaid": "nieop\u0142acono"
+    "paid": "opłacono",
+    "unpaid": "nieopłacono"
   }
 }

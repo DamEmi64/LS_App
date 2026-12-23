@@ -5,6 +5,7 @@ api/auth-api.ts
 api/automations-api.ts
 api/chapters-api.ts
 api/communication-history-api.ts
+api/daily-api.ts
 api/directories-api.ts
 api/discord-api.ts
 api/discord-interactions-api.ts
@@ -41,6 +42,9 @@ docs/CommunicationRegistry.md
 docs/CommunicationRegistryResponseList.md
 docs/CreateDirectoryDto.md
 docs/CreateEventInvoiceDto.md
+docs/DailyApi.md
+docs/DailyTaskDto.md
+docs/DailyTaskDtoResponseList.md
 docs/DirectoriesApi.md
 docs/DirectoryDto.md
 docs/DiscordApi.md
@@ -144,6 +148,8 @@ models/communication-registry-response-list.ts
 models/communication-registry.ts
 models/create-directory-dto.ts
 models/create-event-invoice-dto.ts
+models/daily-task-dto-response-list.ts
+models/daily-task-dto.ts
 models/directory-dto.ts
 models/discord-cmd.ts
 models/email-generation-dto.ts

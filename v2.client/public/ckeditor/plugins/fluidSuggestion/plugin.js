@@ -6,6 +6,8 @@ CKEDITOR.plugins.add('fluidSuggestion', {
         let isActive = false;
         let currentQuery = '';
         let cachedData = null;
+        let flatItems = [];
+        let activeIndex = -1;
 
         // ------------------------
         // Config helpers
@@ -80,7 +82,12 @@ CKEDITOR.plugins.add('fluidSuggestion', {
                 maxHeight: '250px',
                 overflowY: 'auto',
                 minWidth: '220px',
-                boxShadow: '0 2px 6px rgba(0,0,0,0.15)'
+                boxShadow: '0 2px 6px rgba(0,0,0,0.15)',
+                color: '#222',
+                fontFamily: 'Arial, sans-serif',
+                fontSize: '14px',
+                lineHeight: '1.4',
+                boxSizing: 'border-box'
             });
 
             panel.hide();
@@ -188,6 +195,7 @@ CKEDITOR.plugins.add('fluidSuggestion', {
                 header.setStyle('margin', '8px 0 4px');
                 header.setStyle('font-size', '12px');
                 header.setStyle('opacity', '0.7');
+                header.setStyle('color', '#555');
                 header.setText(label);
 
                 panel.append(header);
@@ -206,7 +214,7 @@ CKEDITOR.plugins.add('fluidSuggestion', {
 
             if (!flatItems.length) {
                 const empty = new CKEDITOR.dom.element('div');
-                empty.setStyle('padding', '6px');
+                empty.setStyles({ padding: '8px', color: '#666' });
                 empty.setText(labels.empty);
                 panel.append(empty);
             }
@@ -229,14 +237,14 @@ CKEDITOR.plugins.add('fluidSuggestion', {
             });
 
             el.setHtml(`
-                <div style="font-size:14px; font-weight:600;">
+                <div style="font-size:14px; font-weight:600; color:#222 !important; opacity:1 !important;">
                     ${item.title}
                 </div>
-                <div style="font-size:12px; opacity:0.8; font-family:monospace;">
+                <div style="font-size:12px; color:#555 !important; opacity:1 !important; font-family:monospace;">
                     ${item.invoker}
                 </div>
                 ${item.description
-                    ? `<div style="font-size:11px; color:#888; margin-top:2px;">
+                    ? `<div style="font-size:11px; color:#666 !important; opacity:1 !important; margin-top:2px;">
                             ${item.description}
                         </div>`
                     : ''

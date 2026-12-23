@@ -21,9 +21,10 @@ namespace Communication.Infrastructure.EmailGenerator.Strategies
                 (args, ctx) => Handle(args,
                             ctx.GetProperty<List<UserData>>("receivers"),
                             ctx.GetProperty<UserData>("receiver"),
-                            ctx.GetProperty<UserData>("sender"));
+                            ctx.GetProperty<UserData>("sender"),
+                            ctx.Context);
 
-        private FluidValue Handle(FunctionArguments arguments, List<UserData> receivers, UserData receiver, UserData sender)
+        private FluidValue Handle(FunctionArguments arguments, List<UserData> receivers, UserData receiver, UserData sender, TemplateContext templateContext)
         {
             int maxIterator = arguments.Count * 3, i = 0;
 
@@ -33,24 +34,24 @@ namespace Communication.Infrastructure.EmailGenerator.Strategies
 
             while (i < maxIterator && alreadyUsed)
             {
-                item = GetRandom(arguments, receivers, receiver);
+                item = GetRandom(arguments, receivers, receiver, templateContext);
 
                 alreadyUsed = _used.Contains(item);
                 i++;
             }
 
             _used.Add(item);
-            return new StringValue(item);
+            return StringValue.Create(item);
         }
 
-        private string GetRandom(FunctionArguments arguments, List<UserData> receivers, UserData receiver)
+        private string GetRandom(FunctionArguments arguments, List<UserData> receivers, UserData receiver, TemplateContext templateContext)
         {
             var rand = Random.Shared;
 
             if (arguments.HasNamed(receiver.Login))
             {
                 var perReceiver = arguments[receiver.Login];
-                var valuesPerReceiver = perReceiver.ToStringValue()
+                var valuesPerReceiver = perReceiver.ToStringValue(templateContext)
                                                    .Split(";", StringSplitOptions.RemoveEmptyEntries);
                 if (valuesPerReceiver.Length == 0)
                     return string.Empty;
@@ -58,9 +59,9 @@ namespace Communication.Infrastructure.EmailGenerator.Strategies
                 return valuesPerReceiver[rand.Next(valuesPerReceiver.Length)];
             }
 
-            var namedArguments = arguments.Names.Select(x => arguments[x].ToStringValue());
+            var namedArguments = arguments.Names.Select(x => arguments[x].ToStringValue(templateContext));
             var values = arguments.Values
-                                    .Select(x => x.ToStringValue())
+                                    .Select(x => x.ToStringValue(templateContext))
                                     .Where(x => !namedArguments.Contains(x))
                                     .ToList();
 
