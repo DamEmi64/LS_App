@@ -20,7 +20,7 @@ namespace Communication.Infrastructure.EmailGenerator.Strategies
             var seq = context.GetProperty<int>("seq");
             context.SetProperty("seq", ++seq);
 
-            return new StringValue(seq.ToString());
+            return StringValue.Create(seq.ToString());
         }
     }
 }

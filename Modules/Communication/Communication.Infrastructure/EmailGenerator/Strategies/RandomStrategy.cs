@@ -19,33 +19,34 @@ namespace Communication.Infrastructure.EmailGenerator.Strategies
                 (args, ctx) => Handle(args,
                             ctx.GetProperty<List<UserData>>("receivers"),
                             ctx.GetProperty<UserData>("receiver"),
-                            ctx.GetProperty<UserData>("sender"));
+                            ctx.GetProperty<UserData>("sender"),
+                            ctx.Context);
 
-        private FluidValue Handle(FunctionArguments arguments, List<UserData> receivers, UserData receiver, UserData sender)
+        private FluidValue Handle(FunctionArguments arguments, List<UserData> receivers, UserData receiver, UserData sender, TemplateContext templateContext)
         {
             var rand = Random.Shared;
 
             if (arguments.HasNamed(receiver.Login))
             {
                 var perReceiver = arguments[receiver.Login];
-                var valuesPerReceiver = perReceiver.ToStringValue()
+                var valuesPerReceiver = perReceiver.ToStringValue(templateContext)
                                                    .Split(";", StringSplitOptions.RemoveEmptyEntries);
                 if (valuesPerReceiver.Length == 0)
-                    return new StringValue(string.Empty);
+                    return StringValue.Create(string.Empty);
 
-                return new StringValue(valuesPerReceiver[rand.Next(valuesPerReceiver.Length)]);
+                return StringValue.Create(valuesPerReceiver[rand.Next(valuesPerReceiver.Length)]);
             }
 
-            var namedArguments = arguments.Names.Select(x => arguments[x].ToStringValue());
+            var namedArguments = arguments.Names.Select(x => arguments[x].ToStringValue(templateContext));
             var values = arguments.Values
-                                    .Select(x => x.ToStringValue())
+                                    .Select(x => x.ToStringValue(templateContext))
                                     .Where(x => !namedArguments.Contains(x))
                                     .ToList();
 
             if (values.Count == 0)
-                return new StringValue(string.Empty);
+                return StringValue.Create(string.Empty);
 
-            return new StringValue(values[rand.Next(values.Count)]);
+            return StringValue.Create(values[rand.Next(values.Count)]);
         }
     }
 }

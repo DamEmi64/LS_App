@@ -40,7 +40,7 @@ namespace CommunicationBase
 
                 foreach (var function in functions)
                 {
-                    context.SetValue(function.Invoker, new FunctionValue((args, ctx) =>
+                    context.SetValue(function.Invoker, FunctionValue.Create((args, ctx) =>
                     {
                         return function.Method.Invoke(args, fluidContext);
                     }));

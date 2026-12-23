@@ -31,6 +31,7 @@ namespace Events.Application
                 .AddSystemAutomat<SendInvitationAutomat>()
                 .AddSystemAutomat<SendRemindersAutomat>()
                 .AddWorker<EventScheduleWorker>()
+                .AddWorker<DailyTodoWorker>()
                 .AddRepositories();
         }
 

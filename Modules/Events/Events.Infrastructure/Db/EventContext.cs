@@ -15,5 +15,6 @@ namespace Events.Infrastructure.Db
 
         public DbSet<Event> Events { get; set; } = default!;
         public DbSet<EventInvoice> EventInvoices { get; set; } = default!;
+        public DbSet<DailyTask> DailyTasks { get; set; } = default!;
     }
 }

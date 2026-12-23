@@ -237,6 +237,12 @@
     }
   },
   "rpg": {
+    "playerPage": {
+      "loginRequired": "Connectez-vous pour charger et enregistrer les donnees du joueur.",
+      "permissionRequired": "L'autorisation RPG est requise pour charger les donnees du joueur.",
+      "loadFailed": "Impossible de charger les donnees du joueur.",
+      "saveFailed": "Impossible d'enregistrer les donnees du joueur."
+    },
     "meeting": {
       "startTitle": "Démarrer la session RPG",
       "withoutRecording": "Démarrer sans enregistrement",
@@ -370,7 +376,30 @@
     "invoices": "Factures",
     "myInvoices": "Mes factures",
     "invoicesToPay": "Factures à payer",
-    "eventCosts": "Couts de l'evenement"
+    "eventCosts": "Couts de l'evenement",
+    "todoList": "Liste de taches"
+  },
+  "todoList": {
+    "title": "Liste de taches",
+    "addTask": "Ajouter une tache",
+    "editTask": "Modifier la tache",
+    "task": "Tache",
+    "repeat": "Repeter",
+    "done": "Terminee",
+    "notDone": "Non terminee",
+    "enabled": "Activee",
+    "disabled": "Desactivee",
+    "enableRepeat": "Activer la repetition",
+    "disableRepeat": "Desactiver la repetition",
+    "markDone": "Marquer comme terminee",
+    "markNotDone": "Marquer comme non terminee",
+    "taskRequired": "Saisissez le nom de la tache.",
+    "saveFailed": "Impossible d'enregistrer la tache.",
+    "deleteFailed": "Impossible de supprimer la tache.",
+    "loadFailed": "Impossible de charger les taches.",
+    "updateFailed": "Impossible de mettre a jour la tache.",
+    "reminderTitle": "Rappel de taches",
+    "reminderBody": "Pensez a consulter votre liste de taches."
   },
   "eventCosts": {
     "title": "Couts de l'evenement",
@@ -474,6 +503,10 @@
   "settings": {
     "title": "Paramètres",
     "general": "Général",
+    "others": "Autres",
+    "todoReminder": "Rappel de taches",
+    "todoReminderDescription": "Choisissez l'heure du rappel quotidien de votre liste de taches.",
+    "reminderTime": "Heure du rappel",
     "system": "Système",
     "server": "Serveur",
     "notifications": "Notifications",

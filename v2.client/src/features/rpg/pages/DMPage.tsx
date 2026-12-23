@@ -93,6 +93,7 @@ const DMPage: React.FC<{ chapter: Chapter }> = ({ chapter }) => {
 
     const openPlayerView = () => {
         window.open(`/rpg/playerView?chapterId=${chapter.id}`, '_blank');
+        send("ChangeBattleMode", chapter.id, combatMode);
         const selectedLink = chapter.links?.find(link => link.url === url);
         send('ChangeVideo', chapter.id, selectedLink || { title: '', url: url || '' });
         send('UpdateBattleState', chapter.id, playersToBattleNpcs(playerHeroes));
@@ -147,7 +148,11 @@ const DMPage: React.FC<{ chapter: Chapter }> = ({ chapter }) => {
                     control={
                         <Switch
                             checked={combatMode}
-                            onChange={(e) => setCombatMode(e.target.checked)}
+                            onChange={(e) => {
+                                const showBattle = e.target.checked;
+                                setCombatMode(showBattle);
+                                send("ChangeBattleMode", chapter.id, showBattle);
+                            }}
                         />
                     }
                 />

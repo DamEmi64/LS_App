@@ -12,6 +12,6 @@ namespace CommunicationBase.Dtos
 
         public string Invoker { get; set; } = string.Empty;
 
-        public Func<FunctionArguments, FluidContext, FluidValue> Method { get; set; } = (args, context) => new StringValue(string.Empty);
+        public Func<FunctionArguments, FluidContext, FluidValue> Method { get; set; } = (args, context) => StringValue.Create(string.Empty);
     }
 }
