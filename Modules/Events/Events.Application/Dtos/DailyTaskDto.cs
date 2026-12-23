@@ -6,8 +6,8 @@ namespace Events.Application.Dtos
     public class DailyTaskDto : IDto<DailyTask, DailyTaskDto>
     {
         public Guid Id { get; set; }
-        public string UserId { get; set; }
-        public string Title { get; set; }
+        public string? UserId { get; set; }
+        public string? Title { get; set; }
         public bool Repeat { get; set; }
         public bool Done { get; set; }
 
@@ -15,8 +15,8 @@ namespace Events.Application.Dtos
         => new DailyTask
         {
             Id = Id,
-            UserId = UserId,
-            Task = Title,
+            UserId = UserId ?? string.Empty,
+            Task = Title ?? string.Empty,
             Repeat = Repeat,
             Done = Done,
             Date = DateTime.Now.Date

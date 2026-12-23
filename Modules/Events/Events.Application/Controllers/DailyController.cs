@@ -59,12 +59,12 @@ namespace Events.Application.Controllers
             var entity = await _dailyRepository.Get(id);
             ArgumentNullException.ThrowIfNull(entity);
 
-            entity.Task = dto.Title;
+            entity.Task = dto.Title ?? string.Empty;
             entity.Repeat = dto.Repeat;
             entity.Done = dto.Done;
 
             await _dailyRepository.Update(entity);
-            await Notifier.Success(EventLogs.EventUpdated, dto.Title);
+            await Notifier.Success(EventLogs.EventUpdated, dto.Title ?? string.Empty);
 
             return Ok();
         }

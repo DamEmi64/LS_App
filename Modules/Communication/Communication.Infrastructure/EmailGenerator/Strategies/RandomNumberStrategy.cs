@@ -14,12 +14,12 @@ namespace Communication.Infrastructure.EmailGenerator.Strategies
         public string Invoker => "randomNumber";
 
         public Func<FunctionArguments, FluidContext, FluidValue> Method =>
-                (args, ctx) => Handle(args);
+                (args, ctx) => Handle(args, ctx);
 
-        private FluidValue Handle(FunctionArguments arguments)
+        private FluidValue Handle(FunctionArguments arguments, FluidContext context)
         {
-            var minVal = arguments.At(0).ToNumberValue();
-            var maxVal = arguments.At(1).ToNumberValue();
+            var minVal = arguments.At(0).ToNumberValue(context.Context);
+            var maxVal = arguments.At(1).ToNumberValue(context.Context);
 
             if (minVal != 0 && maxVal != 0)
             {

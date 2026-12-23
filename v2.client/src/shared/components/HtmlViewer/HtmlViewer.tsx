@@ -45,7 +45,7 @@ export default function HtmlViewer({ title, html }: HtmlViewerProps) {
         <Typography variant="h6" noWrap>{title}</Typography>
         <IconButton aria-label={t("opt.close")} onClick={modal.hideModal}><CloseIcon /></IconButton>
       </Box>
-      <Box component="iframe" title={title} srcDoc={whiteBackgroundHtml} sandbox="" sx={{ border: 0, width: "100%", flex: 1, minHeight: 0, backgroundColor: "#fff" }} />
+      <Box component="iframe" title={title} srcDoc={readableHtml} sandbox="" sx={{ border: 0, width: "100%", flex: 1, minHeight: 0, backgroundColor: "#fff" }} />
     </Box>
   );
 }
