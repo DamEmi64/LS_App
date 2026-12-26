@@ -204,24 +204,28 @@ export const DataTable = <T,>({
     return (
         <Paper sx={{
             width: "100%",
+            minWidth: 0,
             maxWidth: 1200,
             mx: "auto",
             p: isMobile ? 1 : 2,
             borderRadius: 2
         }}>
-            <Box sx={{ width: "100%", overflowX: "auto" }}>
+            <Box sx={{ width: "100%", minWidth: 0 }}>
                 {/* FILTERS */}
                 {filters.length > 0 && (
-                    <Filter
-                        filters={filters}
-                        onChange={handleFilterChange}
-                    />
+                    <Box sx={{ width: "100%", minWidth: 0, overflowX: "hidden" }}>
+                        <Filter
+                            filters={filters}
+                            onChange={handleFilterChange}
+                        />
+                    </Box>
                 )}
 
                 {/* TABLE */}
                 <TableContainer
                     sx={{
                         width: "100%",
+                        minWidth: 0,
                         overflowX: "auto",
                         WebkitOverflowScrolling:
                             "touch"
@@ -237,7 +241,7 @@ export const DataTable = <T,>({
                         }
                         sx={{
                             minWidth: isMobile
-                                ? 650
+                                ? 0
                                 : 900
                         }}
                     >
@@ -252,6 +256,7 @@ export const DataTable = <T,>({
                                     <TableCell
                                         key={String(col.field)}
                                         width={col.width}
+                                        sx={isMobile ? { px: 0.75, py: 1, whiteSpace: "normal", overflowWrap: "anywhere" } : undefined}
                                     >
 
                                         {col.sortable ? (
@@ -315,6 +320,7 @@ export const DataTable = <T,>({
                                                     key={String(
                                                         col.field
                                                     )}
+                                                    sx={isMobile ? { px: 0.75, py: 1, whiteSpace: "normal", overflowWrap: "anywhere" } : undefined}
                                                 >
 
                                                     {col.render &&

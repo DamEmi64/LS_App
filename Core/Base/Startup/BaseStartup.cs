@@ -70,15 +70,22 @@ public abstract class BaseStartup
 
         while (queue.Count > 0)
         {
-            var assembly = queue.Dequeue();
-
-            if (!loaded.Add(assembly))
-                continue;
-
-            foreach (var reference in assembly.GetReferencedAssemblies())
+            try
             {
-                queue.Enqueue(Assembly.Load(reference));
+                var assembly = queue.Dequeue();
+
+                if (!loaded.Add(assembly))
+                    continue;
+
+                foreach (var reference in assembly.GetReferencedAssemblies())
+                {
+                    queue.Enqueue(Assembly.Load(reference));
+                }
             }
+            catch (Exception)
+            {
+            }
+
         }
 
         return loaded.Distinct();

@@ -27,7 +27,7 @@ namespace Events.Infrastructure.Workers
             {
                 task.Date = DateTime.Today;
                 task.Done = false;
-                _dailyRepository.Update(task);
+                _dailyRepository.Update(task).Wait();
             }
         }
     }
