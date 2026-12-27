@@ -49,7 +49,7 @@ export function WebLayout({ image, content: Content, title, permissions, menu, a
       : <Content />;
 
   return (
-    <Box sx={{ minHeight: "100vh", width: "100%", display: "flex", flexDirection: "column", overflow: "hidden", background: `center / cover no-repeat url(${image})` }}>
+    <Box sx={{ minHeight: "100vh", width: "100%", minWidth: 0, display: "flex", flexDirection: "column", overflow: "hidden", background: `center / cover no-repeat url(${image})` }}>
       <AppBar position="relative" color="transparent" elevation={0} sx={{ height: 56 }}>
         <Toolbar sx={{ minHeight: "56px !important", position: "relative", justifyContent: "flex-end" }}>
           {!isMobile && (
@@ -83,7 +83,7 @@ export function WebLayout({ image, content: Content, title, permissions, menu, a
         </Box>
       </Drawer>
 
-      <Box component="main" sx={{ width: "100%", flex: 1, overflow: "auto" }}>
+      <Box component="main" sx={{ width: "100%", minWidth: 0, minHeight: 0, flex: 1, overflow: "auto" }}>
         {page}
       </Box>
     </Box>

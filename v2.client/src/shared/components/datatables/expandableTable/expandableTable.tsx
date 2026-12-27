@@ -96,11 +96,14 @@ export function ExpandableTable<T>({
             p: isMobile ? 1 : 2,
             borderRadius: 2
         }}>
-            <Box sx={{ width: "100%", overflowX: "auto" }}>
+            <Box sx={{ width: "100%", minWidth: 0 }}>
                 {filters && onFilterChange && (
-                    <Filter filters={filters} onChange={onFilterChange} />
+                    <Box sx={{ width: "100%", minWidth: 0, overflowX: "hidden" }}>
+                        <Filter filters={filters} onChange={onFilterChange} />
+                    </Box>
                 )}
-                <Table size={isMobile ? "small" : "medium"}>
+                <Box sx={{ width: "100%", minWidth: 0, overflowX: "auto", WebkitOverflowScrolling: "touch" }}>
+                  <Table size={isMobile ? "small" : "medium"}>
                     <TableHead>
                         <TableRow>
 
@@ -203,7 +206,8 @@ export function ExpandableTable<T>({
                             );
                         })}
                     </TableBody>
-                </Table>
+                  </Table>
+                </Box>
             </Box>
         </Paper>
 

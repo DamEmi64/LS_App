@@ -60,12 +60,12 @@ export const Filter: React.FC<FilterProps> = ({ filters, onChange }) => {
     };
 
     return (
-        <Grid container spacing={2} p={2}>
+        <Grid container spacing={2} sx={{ p: { xs: 1, sm: 2 }, width: "100%", minWidth: 0 }}>
             {filters.map((filter) => {
                 switch (filter.type) {
                     case "date":
                         return (
-                            <Grid key={filter.field + '_filter'}>
+                            <Grid key={filter.field + '_filter'} size={{ xs: 12, sm: 6, md: 3 }} sx={{ minWidth: 0 }}>
                                 <DatePicker
                                     label={t(filter.name)}
                                     value={
@@ -79,6 +79,7 @@ export const Filter: React.FC<FilterProps> = ({ filters, onChange }) => {
                                             val
                                         )
                                     }
+                                    slotProps={{ textField: { fullWidth: true } }}
                                 />
                             </Grid>
                         );
@@ -90,36 +91,33 @@ export const Filter: React.FC<FilterProps> = ({ filters, onChange }) => {
                         };
 
                         return (
-                            <>
-                                <DatePicker
-                                    label={t(filter.name)+' ' + t('opt.from')} 
-                                    key={filter.field + '_filterFrom'}
-                                    value={range.from ? dayjs(range.from) : null}
-                                    onChange={(val: Dayjs | null) =>
-                                        handleFilterChange(
-                                            filter.field + "From",
-                                            val
-                                        )
-                                    }
-                                />
-
-                                <DatePicker
-                                    label={t(filter.name)+' ' + t('opt.to')} 
-                                    key={filter.field + '_filterTo'}
-                                    value={range.to ? dayjs(range.to) : null}
-                                    onChange={(val: Dayjs | null) =>
-                                        handleFilterChange(
-                                            filter.field + "To",
-                                            val
-                                        )
-                                    }
-                                />
-                            </>
+                            <React.Fragment key={filter.field + '_filterRange'}>
+                                <Grid size={{ xs: 12, sm: 6, md: 3 }} sx={{ minWidth: 0 }}>
+                                    <DatePicker
+                                        label={t(filter.name)+' ' + t('opt.from')}
+                                        value={range.from ? dayjs(range.from) : null}
+                                        onChange={(val: Dayjs | null) =>
+                                            handleFilterChange(filter.field + "From", val)
+                                        }
+                                        slotProps={{ textField: { fullWidth: true } }}
+                                    />
+                                </Grid>
+                                <Grid size={{ xs: 12, sm: 6, md: 3 }} sx={{ minWidth: 0 }}>
+                                    <DatePicker
+                                        label={t(filter.name)+' ' + t('opt.to')}
+                                        value={range.to ? dayjs(range.to) : null}
+                                        onChange={(val: Dayjs | null) =>
+                                            handleFilterChange(filter.field + "To", val)
+                                        }
+                                        slotProps={{ textField: { fullWidth: true } }}
+                                    />
+                                </Grid>
+                            </React.Fragment>
                         );
 
                     case "enum":
                         return (
-                            <Grid key={filter.field + '_filter'} minWidth={200}>
+                            <Grid key={filter.field + '_filter'} size={{ xs: 12, sm: 6, md: 3 }} sx={{ minWidth: 0 }}>
                                 <FormControl fullWidth>
                                     <InputLabel>{t(filter.name)}</InputLabel>
                                     <Select
@@ -148,8 +146,9 @@ export const Filter: React.FC<FilterProps> = ({ filters, onChange }) => {
 
                     case "string":
                         return (
-                            <Grid key={filter.field + '_filter'}>
+                            <Grid key={filter.field + '_filter'} size={{ xs: 12, sm: 6, md: 3 }} sx={{ minWidth: 0 }}>
                                 <TextField
+                                    fullWidth
                                     label={t(filter.name)}
                                     value={getValue(filter.field) ?? ""}
                                     onChange={(e) =>
@@ -164,8 +163,9 @@ export const Filter: React.FC<FilterProps> = ({ filters, onChange }) => {
 
                     case "number":
                         return (
-                            <Grid key={filter.field + '_filter'}>
+                            <Grid key={filter.field + '_filter'} size={{ xs: 12, sm: 6, md: 3 }} sx={{ minWidth: 0 }}>
                                 <TextField
+                                    fullWidth
                                     type="number"
                                     label={t(filter.name)}
                                     value={getValue(filter.field) ?? ""}
@@ -203,7 +203,7 @@ export const Filter: React.FC<FilterProps> = ({ filters, onChange }) => {
                         var dictionary = getDictionary(filter.dictionary);
                         
                         return (
-                            <Grid key={filter.field + '_filter'} minWidth={200}>
+                            <Grid key={filter.field + '_filter'} size={{ xs: 12, sm: 6, md: 3 }} sx={{ minWidth: 0 }}>
                                 <FormControl fullWidth>
                                     <InputLabel>{t(filter.name)}</InputLabel>
                                     <Select
@@ -234,7 +234,7 @@ export const Filter: React.FC<FilterProps> = ({ filters, onChange }) => {
                 
             }})}
 
-            <Grid>
+            <Grid size={{ xs: 12, sm: "auto" }}>
                 <Button onClick={resetFilter}>
                     {t("filter_reset")}
                 </Button>

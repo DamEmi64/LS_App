@@ -95,9 +95,41 @@
 @layer base {
     * {
         @apply border-border;
+        box-sizing: border-box;
+    }
+
+    html,
+    body,
+    #root {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        min-height: 100%;
+        margin: 0;
+    }
+
+    .slide-routes,
+    .slide-routes.slide,
+    .slide-routes.vertical-slide,
+    .slide-routes.rotate {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .slide-routes > .item {
+        width: 100%;
+        min-width: 0;
+    }
+
+    html {
+        min-height: 100vh;
     }
 
     body {
         @apply bg-background text-foreground;
+        min-width: 320px;
+        overflow-x: hidden;
     }
 }
